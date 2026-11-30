@@ -11,7 +11,7 @@
       ["Contact", "Kontak"],
       ["👋 Hi, There!", "👋 Halo!"],
       ["I'm Eka", "Saya Eka"],
-      ["Information System Student · Web Developer · UI/UX · Data Analyst", "Lulusan Sistem Informasi · Web Developer · UI/UX · Analis Data"],
+      ["Information System Graduate · Web Developer · UI/UX · Data Analyst", "Lulusan Sistem Informasi · Web Developer · UI/UX · Analis Data"],
       ["Information Systems graduate with hands-on experience in web application development, system analysis, and project documentation. I am passionate about building reliable, user-focused digital solutions through structured problem-solving, clean interfaces, and data-driven thinking.", "Lulusan Sistem Informasi dengan pengalaman langsung dalam pengembangan aplikasi web, analisis sistem, dan dokumentasi proyek. Saya antusias membangun solusi digital yang andal dan berorientasi pada pengguna melalui pemecahan masalah yang terstruktur, antarmuka yang bersih, dan pemikiran berbasis data."],
       ["Get in Touch →", "Hubungi Saya →"],
       ["↓ Download CV", "↓ Unduh CV"],
