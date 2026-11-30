@@ -1094,11 +1094,59 @@
   #studyBuddySlider .project-prev { left: 8px; }
   #studyBuddySlider .project-next { right: 8px; }
 }
+    
+/* BACKGROUND MUSIC */
+.music-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255, 138, 61, 0.35);
+  transition: 0.25s ease;
+}
 
+.music-toggle:hover {
+  transform: scale(1.1);
+  background: var(--primary-dark);
+}
+
+.music-toggle.playing {
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 138, 61, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 138, 61, 0);
+  }
+}
 </style>
 </head>
 
+
 <body>
+  <audio id="bgMusic" loop preload="none">
+  <source src="./audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<button
+  id="musicToggle"
+  class="music-toggle"
+  aria-label="Play music"
+  title="Play music"
+>
+  ♫
+</button>
   <div class="social-rail" aria-label="Social links">
     <a href="https://github.com/ekahasbihabibi" target="_blank" title="GitHub">GH</a>
     <a href="https://linkedin.com/in/ekahasbihabibi" target="_blank" title="LinkedIn">IN</a>
@@ -2157,6 +2205,53 @@ updateCertificatePosition(false);
     showSlide();
     slider.hidden = false;
   });
+</script>
+  <script>
+  (() => {
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicToggle");
+
+    music.volume = 0.3;
+
+    function updateButton() {
+      const playing = !music.paused;
+
+      musicBtn.innerHTML = playing ? "❚❚" : "♫";
+      musicBtn.classList.toggle("playing", playing);
+      musicBtn.title = playing ? "Pause music" : "Play music";
+      musicBtn.setAttribute("aria-label", musicBtn.title);
+    }
+
+    async function playMusic() {
+      try {
+        await music.play();
+      } catch (error) {
+        console.log("Autoplay belum diizinkan.");
+      }
+    }
+
+    music.addEventListener("play", updateButton);
+    music.addEventListener("pause", updateButton);
+
+    // Mencoba autoplay
+    playMusic();
+
+    // Memutar musik setelah interaksi pertama
+    document.addEventListener("click", (event) => {
+      if (!musicBtn.contains(event.target) && music.paused) {
+        playMusic();
+      }
+    }, { once: true });
+
+    // Tombol Play / Pause
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        playMusic();
+      } else {
+        music.pause();
+      }
+    });
+  })();
 </script>
 </body>
 </html>
