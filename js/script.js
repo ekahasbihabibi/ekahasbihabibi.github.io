@@ -1,4 +1,3 @@
- <script>
     // Urutan pasangan terjemahan: [bahasa Inggris, bahasa Indonesia].
     const translations = [
       ["Certification", "Sertifikasi"],
@@ -271,8 +270,7 @@ certificateTrack.addEventListener("transitionend", () => {
 
 window.addEventListener("resize", () => updateCertificatePosition(false));
 updateCertificatePosition(false);
-  </script>
-<script>
+
   document.querySelectorAll("[data-screenshot-slider]").forEach(async (slider) => {
     const track = slider.querySelector(".project-slider-track");
     const slides = [...track.querySelectorAll(".project-slide")];
@@ -315,8 +313,7 @@ updateCertificatePosition(false);
     showSlide();
     slider.hidden = false;
   });
-</script>
-<script>
+
   const music = document.getElementById("bgMusic");
   const musicBtn = document.getElementById("musicToggle");
 
@@ -367,4 +364,4 @@ updateCertificatePosition(false);
     musicBtn.title = "Play music";
     musicBtn.setAttribute("aria-label", "Play music");
   });
-</script>
+
