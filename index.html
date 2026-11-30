@@ -1136,7 +1136,7 @@
 
 <body>
   
-<audio id="bgMusic" controls autoplay loop>
+<audio id="bgMusic" autoplay loop preload="auto">
   <source src="./audio/music.mp3" type="audio/mpeg">
 </audio>
   
@@ -2207,52 +2207,57 @@ updateCertificatePosition(false);
     slider.hidden = false;
   });
 </script>
-  <script>
-  (() => {
-    const music = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicToggle");
+<script>
+  const music = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicToggle");
 
-    music.volume = 0.3;
+  music.volume = 0.3;
 
-    function updateButton() {
-      const playing = !music.paused;
+  function removeListeners() {
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("keydown", startMusic);
+    document.removeEventListener("touchend", startMusic);
+  }
 
-      musicBtn.innerHTML = playing ? "❚❚" : "♫";
-      musicBtn.classList.toggle("playing", playing);
-      musicBtn.title = playing ? "Pause music" : "Play music";
-      musicBtn.setAttribute("aria-label", musicBtn.title);
+  function startMusic() {
+    music.play()
+      .then(removeListeners)
+      .catch(() => {});
+  }
+
+  // Autoplay ketika website dibuka
+  window.addEventListener("load", startMusic);
+
+  // Alternatif jika autoplay diblokir
+  document.addEventListener("click", startMusic);
+  document.addEventListener("keydown", startMusic);
+  document.addEventListener("touchend", startMusic);
+
+  // Tombol Play dan Pause
+  musicBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    removeListeners();
+
+    if (music.paused) {
+      startMusic();
+    } else {
+      music.pause();
     }
+  });
 
-    async function playMusic() {
-      try {
-        await music.play();
-      } catch (error) {
-        console.log("Autoplay belum diizinkan.");
-      }
-    }
+  music.addEventListener("play", () => {
+    musicBtn.innerHTML = "❚❚";
+    musicBtn.classList.add("playing");
+    musicBtn.title = "Pause music";
+    musicBtn.setAttribute("aria-label", "Pause music");
+  });
 
-    music.addEventListener("play", updateButton);
-    music.addEventListener("pause", updateButton);
-
-    // Mencoba autoplay
-    playMusic();
-
-    // Memutar musik setelah interaksi pertama
-    document.addEventListener("click", (event) => {
-      if (!musicBtn.contains(event.target) && music.paused) {
-        playMusic();
-      }
-    }, { once: true });
-
-    // Tombol Play / Pause
-    musicBtn.addEventListener("click", () => {
-      if (music.paused) {
-        playMusic();
-      } else {
-        music.pause();
-      }
-    });
-  })();
+  music.addEventListener("pause", () => {
+    musicBtn.innerHTML = "♫";
+    musicBtn.classList.remove("playing");
+    musicBtn.title = "Play music";
+    musicBtn.setAttribute("aria-label", "Play music");
+  });
 </script>
 </body>
 </html>
